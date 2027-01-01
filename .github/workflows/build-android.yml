@@ -35,21 +35,23 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Inject Native Gallery & Share Sheet bridge
+      - name: Inject Native Gallery, Share Sheet & Voice bridge
         run: |
           python3 - << 'EOF'
           from pathlib import Path
           import re
 
-          # 1. Add WRITE_EXTERNAL_STORAGE (maxSdkVersion=28) for Android 9 and below Gallery saving
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           mtext = manifest.read_text(encoding="utf-8")
-          perm = '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />'
+          perms = []
           if "WRITE_EXTERNAL_STORAGE" not in mtext:
-              mtext = mtext.replace("<application", f"    {perm}\n\n    <application", 1)
+              perms.append('<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />')
+          if "RECORD_AUDIO" not in mtext:
+              perms.append('<uses-permission android:name="android.permission.RECORD_AUDIO" />')
+          if perms:
+              mtext = mtext.replace("<application", "    " + "\n    ".join(perms) + "\n\n    <application", 1)
               manifest.write_text(mtext, encoding="utf-8")
 
-          # 2. Ensure file_paths.xml exposes cache invoices/ folder for FileProvider sharing
           fp = Path("android/app/src/main/res/xml/file_paths.xml")
           fp.parent.mkdir(parents=True, exist_ok=True)
           if fp.exists():
@@ -66,7 +68,6 @@ jobs:
                   encoding="utf-8"
               )
 
-          # 3. Locate MainActivity.java and inject AndroidGallery JavascriptInterface
           java_root = Path("android/app/src/main/java")
           main_files = list(java_root.rglob("MainActivity.java"))
           assert main_files, "MainActivity.java not found"
@@ -77,6 +78,7 @@ jobs:
 
           bridge_code = f'''package {pkg};
 
+          import android.app.Activity;
           import android.content.ContentResolver;
           import android.content.ContentValues;
           import android.content.Intent;
@@ -86,20 +88,68 @@ jobs:
           import android.os.Bundle;
           import android.os.Environment;
           import android.provider.MediaStore;
+          import android.speech.RecognizerIntent;
           import android.util.Base64;
           import android.webkit.JavascriptInterface;
           import androidx.core.content.FileProvider;
           import com.getcapacitor.BridgeActivity;
+          import org.json.JSONObject;
           import java.io.File;
           import java.io.FileOutputStream;
           import java.io.OutputStream;
+          import java.util.ArrayList;
 
           public class MainActivity extends BridgeActivity {{
+              private static final int VOICE_REQ = 9042;
+
               @Override
               public void onCreate(Bundle savedInstanceState) {{
                   super.onCreate(savedInstanceState);
                   if (this.bridge != null && this.bridge.getWebView() != null) {{
                       this.bridge.getWebView().addJavascriptInterface(new NativeGallery(), "AndroidGallery");
+                      this.bridge.getWebView().addJavascriptInterface(new NativeVoice(), "AndroidVoice");
+                  }}
+              }}
+
+              @Override
+              protected void onActivityResult(int requestCode, int resultCode, Intent data) {{
+                  super.onActivityResult(requestCode, resultCode, data);
+                  if (requestCode == VOICE_REQ && this.bridge != null && this.bridge.getWebView() != null) {{
+                      if (resultCode == Activity.RESULT_OK && data != null) {{
+                          ArrayList<String> matches = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                          String spoken = (matches != null && !matches.isEmpty()) ? matches.get(0) : "";
+                          String jsArg = JSONObject.quote(spoken);
+                          this.bridge.getWebView().post(() ->
+                              this.bridge.getWebView().evaluateJavascript("window.onNativeVoiceResult(" + jsArg + ")", null)
+                          );
+                      }} else {{
+                          this.bridge.getWebView().post(() ->
+                              this.bridge.getWebView().evaluateJavascript("window.onNativeVoiceResult('')", null)
+                          );
+                      }}
+                  }}
+              }}
+
+              public class NativeVoice {{
+                  @JavascriptInterface
+                  public String startVoice() {{
+                      try {{
+                          Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                          intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                          intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "fa-IR");
+                          intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "مشخصات جلسه را بگویید...");
+                          MainActivity.this.runOnUiThread(() -> {{
+                              try {{
+                                  MainActivity.this.startActivityForResult(intent, VOICE_REQ);
+                              }} catch (Exception ex) {{
+                                  String msg = JSONObject.quote("سرویس تشخیص گفتار روی این گوشی در دسترس نیست.");
+                                  MainActivity.this.bridge.getWebView().evaluateJavascript("window.onNativeVoiceError(" + msg + ")", null);
+                              }}
+                          }});
+                          return "OK";
+                      }} catch (Exception e) {{
+                          return "ERR:" + e.getMessage();
+                      }}
                   }}
               }}
 
@@ -187,16 +237,10 @@ jobs:
               }}
           }}
           '''
-          # Strip the extra leading indentation inside the f-string
           lines = bridge_code.splitlines()
-          cleaned = []
-          for i, l in enumerate(lines):
-              if i == 0:
-                  cleaned.append(l)
-              else:
-                  cleaned.append(l[10:] if l.startswith("          ") else l)
+          cleaned = [lines[0]] + [l[10:] if l.startswith("          ") else l for l in lines[1:]]
           main_file.write_text("\n".join(cleaned) + "\n", encoding="utf-8")
-          print("Injected NativeGallery bridge into", main_file)
+          print("Injected NativeGallery + NativeVoice into", main_file)
           EOF
 
       - name: Build Debug APK
