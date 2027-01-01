@@ -4,7 +4,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
 </head><body>
-<title>دفتر کلاس تقویتی · نسخه ۶.۲</title>
+<title>دفتر کلاس تقویتی · نسخه ۶.۳</title>
 <meta name="claude:search" content="دفتر فارسی ثبت کلاس تقویتی: نام و نام خانوادگی دانش‌آموز، تاریخ شمسی، مبلغ کلاس و وضعیت تسویه. جمع ماهانه، مانده بدهی، خلاصه هر دانش‌آموز و خروجی اکسل (CSV).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap">
@@ -166,7 +166,7 @@ body.cloud-locked #headerLogout{display:none!important}
   <header class="app-head">
   <div>
     <h1>دفتر کلاس تقویتی</h1>
-    <div class="head-meta"><span class="pill">نسخه ۶.۲</span><span id="cloudLed" class="cloud-led" title="وضعیت اتصال فضای ابری"><i aria-hidden="true"></i><span id="cloudLedText">ابری قطع</span></span><span id="todayLine" class="note"></span></div>
+    <div class="head-meta"><span class="pill">نسخه ۶.۳</span><span id="cloudLed" class="cloud-led" title="وضعیت اتصال فضای ابری"><i aria-hidden="true"></i><span id="cloudLedText">ابری قطع</span></span><span id="todayLine" class="note"></span></div>
     <div id="status" class="note" role="status">در حال بارگذاری…</div>
   </div>
   <div class="head-actions"><button id="headerLogout" class="logout-btn" type="button" title="خروج از حساب">خروج</button><button id="themeToggle" class="theme-btn" type="button" aria-label="تغییر حالت شب و روز" title="تغییر تم">🌙</button></div>
@@ -220,7 +220,7 @@ create policy "update own months" on public.class_months for update to authentic
   <div class="chips" id="filters"><button class="chip" id="fAll" aria-pressed="true">همه</button><button class="chip" id="fDue" aria-pressed="false">فقط بدهکارها</button></div>
   <div id="list" style="margin-top:10px"></div>
   <details><summary>خروجی و پشتیبان</summary><div class="row"><button id="csv" class="ghost" hidden>خروجی اکسل این ماه</button><button id="backup" class="ghost" hidden>ذخیره پشتیبان</button><button id="restore" class="ghost">بازیابی پشتیبان</button><input type="file" id="file" accept=".json,application/json" hidden></div></details>
-  <footer class="app-footer">دفتر کلاس تقویتی · نسخه ۶.۲</footer>
+  <footer class="app-footer">دفتر کلاس تقویتی · نسخه ۶.۳</footer>
 </div>
 <div class="page" id="profile" role="dialog" aria-label="پرونده دانش‌آموز" hidden><div id="pbody"></div></div>
 <div id="toast" role="status" hidden></div>
@@ -1137,8 +1137,7 @@ function buildMonthReportText(rows) {
   } else if (rows.length) {
     lines.push('', '✅ همه جلسات برگزارشده این ماه تسویه شده‌اند.');
   }
-  return lines.join('
-');
+  return lines.join('\n');
 }
 function renderMonthReportCanvas(rows) {
   const scale = 2, W = 760, pad = 34, inner = W - pad * 2;
@@ -1217,7 +1216,7 @@ function renderMonthReportCanvas(rows) {
     }
   }
   ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '500 13px Vazirmatn, Tahoma, sans-serif';
-  ctx.fillText('دفتر کلاس تقویتی · نسخه ۶.۲', W / 2, H - 36);
+  ctx.fillText('دفتر کلاس تقویتی · نسخه ۶.۳', W / 2, H - 36);
   return cv;
 }
 function renderMonthReportBox(rows) {
