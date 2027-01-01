@@ -4,7 +4,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
 </head><body>
-<title>دفتر کلاس تقویتی · نسخه ۴</title>
+<title>دفتر کلاس تقویتی · نسخه ۵</title>
 <meta name="claude:search" content="دفتر فارسی ثبت کلاس تقویتی: نام و نام خانوادگی دانش‌آموز، تاریخ شمسی، مبلغ کلاس و وضعیت تسویه. جمع ماهانه، مانده بدهی، خلاصه هر دانش‌آموز و خروجی اکسل (CSV).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap">
@@ -142,6 +142,11 @@ body.cloud-locked #add{display:none!important}
 body:not(.cloud-locked) #cloudSettings{display:none!important}
 body.cloud-locked #headerLogout{display:none!important}
 .head-actions{display:flex;gap:6px;align-items:center;flex:none}
+
+.quote-card{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--soft),rgba(253,224,71,.16));border:1px solid var(--line);border-right:4px solid var(--accent);border-radius:16px;padding:10px 12px;margin:4px 0 10px;box-shadow:var(--shadow-sm)}
+.quote-text{flex:1;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.65}
+.quote-text small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin-top:2px}
+.quote-next{min-width:36px;min-height:36px;padding:0;border-radius:10px;font-size:16px;background:var(--card);border:1px solid var(--line);flex:none}
 .logout-btn{min-height:44px;border-radius:14px;padding:0 12px;font-size:13px;font-weight:700;color:var(--due);border-color:var(--line);box-shadow:var(--shadow-sm)}
 
 </style>
@@ -149,11 +154,15 @@ body.cloud-locked #headerLogout{display:none!important}
   <header class="app-head">
   <div>
     <h1>دفتر کلاس تقویتی</h1>
-    <div class="head-meta"><span class="pill">نسخه ۴ · اشتراک‌گذاری فاکتور</span><span id="todayLine" class="note"></span></div>
+    <div class="head-meta"><span class="pill">نسخه ۵ · ذخیره در گالری و اشتراک بومی</span><span id="todayLine" class="note"></span></div>
     <div id="status" class="note" role="status">در حال بارگذاری…</div>
   </div>
   <div class="head-actions"><button id="headerLogout" class="logout-btn" type="button" title="خروج از حساب">خروج</button><button id="themeToggle" class="theme-btn" type="button" aria-label="تغییر حالت شب و روز" title="تغییر تم">🌙</button></div>
 </header>
+  <div id="quoteCard" class="quote-card">
+    <div class="quote-text"><span id="quoteText"></span><small id="quoteAuthor"></small></div>
+    <button id="quoteNextBtn" class="quote-next" type="button" aria-label="جمله انگیزشی بعدی" title="جمله بعدی">↻</button>
+  </div>
   <section class="cloudbox" id="cloudSettings">
     <b>☁️ حساب کاربری و همگام‌سازی ابری</b>
     <div class="cloudrow"><label>نام کاربری<input id="sbUsername" type="text" placeholder="مثلاً esheykhid" dir="ltr" autocomplete="username" maxlength="32"></label><label>رمز عبور<input id="sbPass" type="password" placeholder="حداقل ۸ کاراکتر" dir="ltr" autocomplete="current-password"></label></div>
@@ -901,19 +910,38 @@ function buildStudentShareCard(stuKey, rs) {
 
   const st = el('div', 'bale-status', 'جزئیات دلخواه را تیک بزنید و تصویر یا متن صورت‌حساب را به اشتراک بگذارید.');
 
+  const getBase64Png = (cv) => {
+    const dataUrl = cv.toDataURL('image/png');
+    return dataUrl.split(',')[1] || '';
+  };
   imgBtn.onclick = async () => {
     const cv = await makeInvoice();
+    const fileName = safeFile();
+    const shareTitle = 'صورت‌حساب ' + rs[0].first + ' ' + rs[0].last;
+    const shareText = area.value || 'صورت‌حساب کلاس تقویتی';
+    // Native Android Share Sheet (Bale, Eitaa, WhatsApp, Telegram, etc.)
+    if (window.AndroidGallery && typeof window.AndroidGallery.sharePng === 'function') {
+      try {
+        const b64 = getBase64Png(cv);
+        const res = window.AndroidGallery.sharePng(b64, fileName, shareTitle, shareText);
+        if (res === 'OK') {
+          st.className = 'bale-status ok';
+          st.textContent = '✓ منوی اشتراک‌گذاری گوشی باز شد.';
+          return;
+        }
+        throw new Error(res || 'خطا در اشتراک‌گذاری');
+      } catch (err) {
+        st.className = 'bale-status err';
+        st.textContent = 'خطا در باز کردن اشتراک‌گذاری: ' + (err.message || err);
+        return;
+      }
+    }
     const blob = await canvasToBlob(cv);
     if (!blob) { toast('ساخت تصویر ناموفق بود'); return; }
-    const fileName = safeFile();
     try {
       const file = new File([blob], fileName, { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'صورت‌حساب ' + rs[0].first + ' ' + rs[0].last,
-          text: 'صورت‌حساب کلاس تقویتی'
-        });
+        await navigator.share({ files: [file], title: shareTitle, text: shareText });
         st.className = 'bale-status ok';
         st.textContent = '✓ تصویر فاکتور به اشتراک گذاشته شد.';
         return;
@@ -921,16 +949,40 @@ function buildStudentShareCard(stuKey, rs) {
     } catch (e) {
       if (e && e.name === 'AbortError') return;
     }
+    if (navigator.share) {
+      try { await navigator.share({ title: shareTitle, text: shareText }); return; } catch (e) {}
+    }
     downloadBlob(blob, fileName);
     st.className = 'bale-status ok';
-    st.textContent = 'تصویر فاکتور ساخته و ذخیره شد؛ می‌توانید آن را در هر پیام‌رسانی بفرستید.';
+    st.textContent = 'تصویر فاکتور ذخیره شد؛ می‌توانید آن را در پیام‌رسان ارسال کنید.';
     toast('✓ تصویر فاکتور ذخیره شد');
   };
   dlImgBtn.onclick = async () => {
     const cv = await makeInvoice();
+    const fileName = safeFile();
+    // Native Android Gallery (MediaStore -> Pictures/DaftarClass)
+    if (window.AndroidGallery && typeof window.AndroidGallery.saveToGallery === 'function') {
+      try {
+        const b64 = getBase64Png(cv);
+        const res = window.AndroidGallery.saveToGallery(b64, fileName);
+        if (res === 'OK') {
+          st.className = 'bale-status ok';
+          st.textContent = '✓ تصویر فاکتور در گالری گوشی (پوشه Pictures/DaftarClass) ذخیره شد.';
+          toast('✓ در گالری گوشی ذخیره شد');
+          return;
+        }
+        throw new Error(res || 'خطا در ذخیره');
+      } catch (err) {
+        st.className = 'bale-status err';
+        st.textContent = 'ذخیره در گالری ناموفق بود: ' + (err.message || err);
+        return;
+      }
+    }
     const blob = await canvasToBlob(cv);
     if (!blob) return;
-    downloadBlob(blob, safeFile());
+    downloadBlob(blob, fileName);
+    st.className = 'bale-status ok';
+    st.textContent = '✓ تصویر فاکتور دانلود شد.';
     toast('✓ تصویر فاکتور ذخیره شد');
   };
 
@@ -945,8 +997,13 @@ function buildStudentShareCard(stuKey, rs) {
     catch (e) { area.select(); toast('متن انتخاب شد؛ دستی کپی کنید'); }
   };
   shareBtn.onclick = async () => {
+    const tTitle = 'صورت‌حساب ' + rs[0].first + ' ' + rs[0].last;
+    if (window.AndroidGallery && typeof window.AndroidGallery.shareText === 'function') {
+      const res = window.AndroidGallery.shareText(tTitle, area.value);
+      if (res === 'OK') return;
+    }
     if (navigator.share) {
-      try { await navigator.share({ title: 'صورت‌حساب ' + rs[0].first + ' ' + rs[0].last, text: area.value }); } catch (e) {}
+      try { await navigator.share({ title: tTitle, text: area.value }); } catch (e) {}
     } else {
       copyBtn.click();
     }
@@ -959,6 +1016,34 @@ function buildStudentShareCard(stuKey, rs) {
   wrap.append(body);
   refreshMsg();
   return wrap;
+}
+
+/* ===== Daily Motivational Quotes ===== */
+const QUOTES = [
+  ['هر گام کوچک امروز، پیروزی بزرگ فردا را می‌سازد.', 'انگیزشی'],
+  ['آموزش، روشن کردن یک چراغ است نه پر کردن یک ظرف.', 'سقراط'],
+  ['موفقیت نتیجه تلاش‌های کوچکی است که هر روز تکرار می‌شوند.', 'رابرت کالیر'],
+  ['بهترین سرمایه‌گذاری، سرمایه‌گذاری روی یادگیری و رشد است.', 'بنجامین فرانکلین'],
+  ['معلم خوب امید را می‌کارد، تخیل را شعله‌ور می‌کند و عشق به یادگیری می‌سازد.', 'برد هنری'],
+  ['نظم و پیگیری، ساده‌ترین راز رسیدن به اهداف بزرگ است.', 'یادآور روزانه'],
+  ['هر روز یک فرصت تازه برای بهتر شدن نسبت به دیروز است.', 'انگیزشی'],
+  ['صبر و تلاش مداوم از هر مانعی عبور می‌کند.', 'ضرب‌المثل'],
+  ['انسان‌های بزرگ از قدم‌های کوچک و منظم ساخته می‌شوند.', 'انگیزشی'],
+  ['چیزی که با عشق آموزش داده شود، هرگز فراموش نمی‌شود.', 'جان کاتن دانا'],
+  ['فردا متعلق به کسانی است که امروز برای آن آماده می‌شوند.', 'مالکوم ایکس'],
+  ['کیفیت کار امروز، آرامش و موفقیت فردای تو را تضمین می‌کند.', 'انگیزشی']
+];
+let qIdx = Math.floor(Date.now() / 864e5) % QUOTES.length;
+function showQuote(i) {
+  const qt = $('quoteText'), qa = $('quoteAuthor');
+  if (!qt || !qa) return;
+  const item = QUOTES[((i % QUOTES.length) + QUOTES.length) % QUOTES.length];
+  qt.textContent = '«' + item[0] + '»';
+  qa.textContent = '— ' + item[1];
+}
+showQuote(qIdx);
+if ($('quoteNextBtn')) {
+  $('quoteNextBtn').onclick = () => { qIdx = (qIdx + 1) % QUOTES.length; showQuote(qIdx); };
 }
 
 render();
