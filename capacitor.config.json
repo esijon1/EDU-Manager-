@@ -1,0 +1,9 @@
+{
+  "appId": "ir.demo.buildingqr",
+  "appName": "شناسنامه ساختمان",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

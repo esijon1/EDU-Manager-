@@ -1,0 +1,17 @@
+{
+  "name": "building-qr-app",
+  "version": "1.0.0",
+  "description": "اپلیکیشن نمایش مشخصات پروژه ساختمانی با بارکدخوان و ساخت خودکار APK با GitHub Actions",
+  "private": true,
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
