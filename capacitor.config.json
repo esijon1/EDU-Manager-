@@ -1,8 +1,7 @@
 {
-  "appId": "ir.demo.buildingqr",
-  "appName": "شناسنامه ساختمان",
+  "appId": "ir.edu.classmanager",
+  "appName": "دفتر کلاس تقویتی",
   "webDir": "www",
-  "bundledWebRuntime": false,
   "android": {
     "allowMixedContent": true
   }
