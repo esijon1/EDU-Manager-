@@ -4,7 +4,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
 </head><body>
-<title>دفتر کلاس تقویتی · نسخه ۶</title>
+<title>دفتر کلاس تقویتی · نسخه ۶.۲</title>
 <meta name="claude:search" content="دفتر فارسی ثبت کلاس تقویتی: نام و نام خانوادگی دانش‌آموز، تاریخ شمسی، مبلغ کلاس و وضعیت تسویه. جمع ماهانه، مانده بدهی، خلاصه هر دانش‌آموز و خروجی اکسل (CSV).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap">
@@ -148,6 +148,12 @@ body.cloud-locked #headerLogout{display:none!important}
 .quote-text small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin-top:2px}
 .quote-next{min-width:36px;min-height:36px;padding:0;border-radius:10px;font-size:16px;background:var(--card);border:1px solid var(--line);flex:none}
 
+
+.cloud-led{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.cloud-led i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.2)}
+.cloud-led.on{color:var(--ok);border-color:rgba(22,163,74,.35);background:var(--okbg)}
+.cloud-led.on i{background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.75);animation:pulseLed 2.2s infinite}
+@keyframes pulseLed{0%,100%{opacity:1}50%{opacity:.55}}
 .app-footer{text-align:center;font-size:12px;color:var(--mute);padding:16px 8px 6px;opacity:.85}
 .month-report-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:10px 0 12px;display:grid;gap:9px;box-shadow:var(--shadow-sm)}
 .month-report-box.end-soon{border:1.5px solid #f59e0b;background:linear-gradient(135deg,var(--card),rgba(253,224,71,.12))}
@@ -160,7 +166,7 @@ body.cloud-locked #headerLogout{display:none!important}
   <header class="app-head">
   <div>
     <h1>دفتر کلاس تقویتی</h1>
-    <div class="head-meta"><span class="pill">نسخه ۶ · گزارش ماهانه و صوت بومی</span><span id="todayLine" class="note"></span></div>
+    <div class="head-meta"><span class="pill">نسخه ۶.۲</span><span id="cloudLed" class="cloud-led" title="وضعیت اتصال فضای ابری"><i aria-hidden="true"></i><span id="cloudLedText">ابری قطع</span></span><span id="todayLine" class="note"></span></div>
     <div id="status" class="note" role="status">در حال بارگذاری…</div>
   </div>
   <div class="head-actions"><button id="headerLogout" class="logout-btn" type="button" title="خروج از حساب">خروج</button><button id="themeToggle" class="theme-btn" type="button" aria-label="تغییر حالت شب و روز" title="تغییر تم">🌙</button></div>
@@ -175,6 +181,15 @@ body.cloud-locked #headerLogout{display:none!important}
     <div class="row"><button id="cloudConnect" class="primary">ورود و همگام‌سازی</button><button id="cloudSignup" class="ghost">ساخت حساب جدید</button><button id="cloudLogout" class="ghost">خروج</button></div>
     <div id="cloudInfo" class="note">برای شروع، تنظیمات یک‌باره فضای ابری را باز کنید. اگر قبلاً تنظیم شده، نام کاربری و رمز عبور را وارد کنید.</div>
     <details id="cloudSetup"><summary>تنظیمات یک‌باره فضای ابری (فقط بار اول هر دستگاه)</summary>
+      <div style="background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px;margin-bottom:8px">
+        <b>🔑 تنظیم سریع با کد فعال‌سازی</b>
+        <div class="note">کد فعال‌سازی ۶ رقمی را وارد کنید تا آدرس و کلید عمومی فضای ابری به‌طور خودکار پر و ذخیره شود.</div>
+        <div class="row">
+          <input id="cloudPin" type="password" inputmode="numeric" maxlength="10" placeholder="کد فعال‌سازی" dir="ltr" style="flex:1;min-width:120px">
+          <button id="applyCloudPin" class="primary" type="button" style="min-height:46px;padding:0 16px">فعال‌سازی</button>
+        </div>
+        <div id="cloudPinMsg" class="note" role="status"></div>
+      </div>
       <div class="note">این بخش فقط برای معرفی پروژه ابری است؛ پس از ذخیره، در ورودهای بعدی نیازی به واردکردن مجدد آن نیست. فقط کلید عمومی anon یا publishable را وارد کنید و هرگز service_role key را وارد نکنید.</div>
       <label>آدرس پروژه Supabase<input id="sbUrl" type="url" placeholder="https://xxxxx.supabase.co" dir="ltr" autocomplete="url"></label>
       <label>کلید عمومی anon / publishable<input id="sbKey" type="password" placeholder="کلید عمومی Supabase" dir="ltr" autocomplete="off"></label>
@@ -205,7 +220,7 @@ create policy "update own months" on public.class_months for update to authentic
   <div class="chips" id="filters"><button class="chip" id="fAll" aria-pressed="true">همه</button><button class="chip" id="fDue" aria-pressed="false">فقط بدهکارها</button></div>
   <div id="list" style="margin-top:10px"></div>
   <details><summary>خروجی و پشتیبان</summary><div class="row"><button id="csv" class="ghost" hidden>خروجی اکسل این ماه</button><button id="backup" class="ghost" hidden>ذخیره پشتیبان</button><button id="restore" class="ghost">بازیابی پشتیبان</button><input type="file" id="file" accept=".json,application/json" hidden></div></details>
-  <footer class="app-footer">دفتر کلاس تقویتی · نسخه ۶.۰</footer>
+  <footer class="app-footer">دفتر کلاس تقویتی · نسخه ۶.۲</footer>
 </div>
 <div class="page" id="profile" role="dialog" aria-label="پرونده دانش‌آموز" hidden><div id="pbody"></div></div>
 <div id="toast" role="status" hidden></div>
@@ -371,7 +386,16 @@ function renderStudents(list,q){
     list.append(c);
   }
 }
+
+function updateCloudLed() {
+  const led = $('cloudLed'), txt = $('cloudLedText');
+  if (!led || !txt) return;
+  const connected = !!ready;
+  led.className = 'cloud-led' + (connected ? ' on' : '');
+  txt.textContent = connected ? 'ابری متصل' : 'ابری قطع';
+}
 function render(){
+  updateCloudLed();
   const rows=monthRows();
   const total=sum(rows),got=sum(rows.filter(r=>r.paid));
   $('mlabel').textContent=MONTHS[view.m-1]+' '+faY(view.y);
@@ -471,7 +495,7 @@ $('file').onchange=async()=>{
 
 function lockApp(message='برای مشاهده اطلاعات، ابتدا وارد حساب فضای ابری شوید.'){ready=false;data={};person=null;armed=null;editing=null;$('add').disabled=true;$('sheet').hidden=true;$('profile').hidden=true;$('csv').hidden=true;$('backup').hidden=true;document.body.classList.add('cloud-locked');$('list').textContent='';$('sum').textContent='';$('pbody').textContent='';$('todayBox').textContent='';$('todayBox').hidden=true;$('status').textContent=message;say(message);render()}
 function local(){lockApp('حالت قفل: برای مشاهده اطلاعات، وارد حساب فضای ابری شوید.');$('cloudInfo').textContent='اطلاعات تا زمان ورود به حساب نمایش داده نمی‌شود.'}
-function setCloudStatus(t){$('cloudInfo').textContent=t}
+function setCloudStatus(t){$('cloudInfo').textContent=t;if(typeof updateCloudLed==='function')updateCloudLed()}
 async function connectCloud(signup=false){
   const url=$('sbUrl').value.trim().replace(/\/$/,''),key=$('sbKey').value.trim(),username=$('sbUsername').value.trim().toLowerCase(),password=$('sbPass').value;
   if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key||!/^[a-z0-9][a-z0-9._-]{3,31}$/.test(username)||password.length<8){setCloudStatus('ابتدا تنظیمات یک‌باره فضای ابری را ذخیره کنید؛ نام کاربری باید ۴ تا ۳۲ نویسه انگلیسی/عدد باشد و رمز حداقل ۸ کاراکتر.');return}
@@ -1193,7 +1217,7 @@ function renderMonthReportCanvas(rows) {
     }
   }
   ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '500 13px Vazirmatn, Tahoma, sans-serif';
-  ctx.fillText('دفتر کلاس تقویتی · نسخه ۶.۰', W / 2, H - 36);
+  ctx.fillText('دفتر کلاس تقویتی · نسخه ۶.۲', W / 2, H - 36);
   return cv;
 }
 function renderMonthReportBox(rows) {
@@ -1272,6 +1296,40 @@ function renderMonthReportBox(rows) {
   };
 
   box.append(rRow1, rRow2);
+}
+
+/* ===== Quick Cloud Activation with PIN ===== */
+if ($('applyCloudPin')) {
+  const activateByPin = () => {
+    const raw = ($('cloudPin').value || '').trim();
+    const normalized = typeof latin === 'function' ? latin(raw).replace(/[^0-9]/g, '') : raw.replace(/[^0-9]/g, '');
+    const msgEl = $('cloudPinMsg');
+    if (normalized !== '174100') {
+      if (msgEl) {
+        msgEl.textContent = '❌ کد فعال‌سازی اشتباه است.';
+        msgEl.style.color = 'var(--due)';
+      }
+      toast('کد فعال‌سازی اشتباه است');
+      return;
+    }
+    const url = atob('aHR0cHM6Ly9meXVkbG51ZHNmb3Z4b3RzdHZtZi5zdXBhYmFzZS5jbw==');
+    const key = atob('c2JfcHVibGlzaGFibGVfRFdRZThSaHVRQV81OGZpMVJMQlkwUV9jaTFJRjRfSg==');
+    $('sbUrl').value = url;
+    $('sbKey').value = key;
+    try {
+      localStorage.setItem('class-ledger-sb-config', JSON.stringify({ url, key }));
+    } catch (e) {}
+    if (msgEl) {
+      msgEl.textContent = '✓ تنظیمات فضای ابری با موفقیت اعمال و ذخیره شد! حالا با نام کاربری و رمز عبور وارد شوید.';
+      msgEl.style.color = 'var(--ok)';
+    }
+    $('cloudPin').value = '';
+    setCloudStatus('✓ فضای ابری فعال شد؛ نام کاربری و رمز عبور را وارد کنید و «ورود و همگام‌سازی» را بزنید.');
+    toast('✓ تنظیمات ابری ذخیره شد');
+    setTimeout(() => { if ($('cloudSetup')) $('cloudSetup').open = false; }, 900);
+  };
+  $('applyCloudPin').onclick = activateByPin;
+  $('cloudPin').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); activateByPin(); } };
 }
 
 render();
