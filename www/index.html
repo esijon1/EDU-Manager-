@@ -4,7 +4,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
 </head><body>
-<title>دفتر کلاس تقویتی · نسخه ۳</title>
+<title>دفتر کلاس تقویتی · نسخه ۴</title>
 <meta name="claude:search" content="دفتر فارسی ثبت کلاس تقویتی: نام و نام خانوادگی دانش‌آموز، تاریخ شمسی، مبلغ کلاس و وضعیت تسویه. جمع ماهانه، مانده بدهی، خلاصه هر دانش‌آموز و خروجی اکسل (CSV).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap">
@@ -83,8 +83,6 @@ span.tag{display:inline-block}
 .quiet{background:transparent;border-color:transparent;color:var(--mute)}
 .link{display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-size:13px;padding-inline:8px;font-weight:600}
 .soon{border:1.5px solid var(--due);background:linear-gradient(135deg,var(--card),var(--duebg))}
-.weekly-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,var(--bale-bg),var(--soft));border:1.5px solid rgba(30,64,175,.28);border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
-.weekly-banner strong{display:block;font-size:14px;color:var(--bale)}
 .empty{text-align:center;color:var(--mute);padding:32px 12px}
 .empty i{display:block;font-style:normal;font-size:46px;margin-bottom:6px}
 details{margin-top:8px}
@@ -93,7 +91,7 @@ summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px;display:
 .primary{background:linear-gradient(135deg,var(--accent),var(--board2));color:var(--onaccent);border-color:transparent;font-weight:700;min-height:50px;box-shadow:0 6px 18px rgba(15,118,110,.26)}
 .bale-btn{background:linear-gradient(135deg,#1d4ed8,#0f766e);color:#fff;border:0;font-weight:700;min-height:50px;box-shadow:0 6px 18px rgba(29,78,216,.24)}
 .fab .primary{border-radius:99px;padding-inline:22px;box-shadow:0 10px 26px rgba(15,76,63,.32)}
-nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;z-index:6;box-shadow:0 -6px 24px rgba(15,41,36,.06)}
+nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;z-index:6;box-shadow:0 -6px 24px rgba(15,41,36,.06)}
 nav button{border:0;background:transparent;color:var(--mute);font-size:12px;line-height:1.35;min-height:58px;padding:4px 2px;border-radius:14px}
 nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 nav button[aria-selected="true"]{background:var(--soft);color:var(--accent);font-weight:700}
@@ -139,17 +137,22 @@ h3{font-size:14px;color:var(--mute);margin:14px 0 8px}
 .inv-preview img{width:100%;max-width:440px;margin:auto;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
 .mic{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mic button{flex:1}
 @media(max-width:380px){.cloudrow{grid-template-columns:1fr}}
-body.cloud-locked .sum,body.cloud-locked #board,body.cloud-locked #todayBox,body.cloud-locked #weeklyBanner,body.cloud-locked #search,body.cloud-locked #filters,body.cloud-locked #list,body.cloud-locked .wrap>details,body.cloud-locked .fab,body.cloud-locked nav,body.cloud-locked #sheet,body.cloud-locked #profile{display:none!important}
+body.cloud-locked .sum,body.cloud-locked #board,body.cloud-locked #todayBox,body.cloud-locked #search,body.cloud-locked #filters,body.cloud-locked #list,body.cloud-locked .wrap>details,body.cloud-locked .fab,body.cloud-locked nav,body.cloud-locked #sheet,body.cloud-locked #profile{display:none!important}
 body.cloud-locked #add{display:none!important}
+body:not(.cloud-locked) #cloudSettings{display:none!important}
+body.cloud-locked #headerLogout{display:none!important}
+.head-actions{display:flex;gap:6px;align-items:center;flex:none}
+.logout-btn{min-height:44px;border-radius:14px;padding:0 12px;font-size:13px;font-weight:700;color:var(--due);border-color:var(--line);box-shadow:var(--shadow-sm)}
+
 </style>
 <div class="wrap">
   <header class="app-head">
   <div>
     <h1>دفتر کلاس تقویتی</h1>
-    <div class="head-meta"><span class="pill">نسخه ۳ · بله و ارسال به دانش‌آموز</span><span id="todayLine" class="note"></span></div>
+    <div class="head-meta"><span class="pill">نسخه ۴ · اشتراک‌گذاری فاکتور</span><span id="todayLine" class="note"></span></div>
     <div id="status" class="note" role="status">در حال بارگذاری…</div>
   </div>
-  <button id="themeToggle" class="theme-btn" type="button" aria-label="تغییر حالت شب و روز" title="تغییر تم">🌙</button>
+  <div class="head-actions"><button id="headerLogout" class="logout-btn" type="button" title="خروج از حساب">خروج</button><button id="themeToggle" class="theme-btn" type="button" aria-label="تغییر حالت شب و روز" title="تغییر تم">🌙</button></div>
 </header>
   <section class="cloudbox" id="cloudSettings">
     <b>☁️ حساب کاربری و همگام‌سازی ابری</b>
@@ -182,7 +185,6 @@ create policy "update own months" on public.class_months for update to authentic
     <div class="stats"><div>دریافت‌شده<b id="got"></b></div><div>مانده<b id="due"></b></div><div>نفر / جلسه<b id="count"></b></div></div>
   </section>
   <div id="todayBox" class="item soon" hidden></div>
-  <div id="weeklyBanner" class="weekly-banner" hidden><div><strong>📨 گزارش هفتگی آماده ارسال به بله است!</strong><span class="note" id="weeklyBannerSub">آخر هفته است؛ با یک لمس خلاصه کلاس‌های هفته را دریافت کنید.</span></div><button type="button" class="bale-btn ghost" id="weeklyBannerBtn">مشاهده و ارسال</button></div>
   <input id="search" type="search" placeholder="🔍 جستجوی نام…" aria-label="جستجوی نام">
   <div class="chips" id="filters"><button class="chip" id="fAll" aria-pressed="true">همه</button><button class="chip" id="fDue" aria-pressed="false">فقط بدهکارها</button></div>
   <div id="list" style="margin-top:10px"></div>
@@ -195,7 +197,6 @@ create policy "update own months" on public.class_months for update to authentic
   <button id="t2" role="tab" aria-selected="true"><i aria-hidden="true">🧑‍🎓</i>دانش‌آموزان</button>
   <button id="t1" role="tab" aria-selected="false"><i aria-hidden="true">📅</i>گزارش ماه</button>
   <button id="t3" role="tab" aria-selected="false"><i aria-hidden="true">🔔</i>یادآورها</button>
-  <button id="t4" role="tab" aria-selected="false"><i aria-hidden="true">📨</i>بله و هفته</button>
 </nav>
 <div class="sheet" id="sheet" hidden>
   <form id="form" autocomplete="off">
@@ -338,7 +339,7 @@ function renderProfile(){
   if(d&&armed==='settle')acts.lastChild.textContent='مطمئنید همه‌ی بدهی تسویه شده؟ دوباره بزنید';
   if(downloads)acts.append(btn('ghost','⬇ ذخیره فایل این دانش‌آموز',()=>give('parvande '+clean(rs[0].first+' '+rs[0].last).replace(/[^\p{L}\p{N} ]/gu,'')+'.html',report(rs))));
   box.append(f,acts);
-  box.append(buildStudentBaleCard(person,rs));
+  box.append(buildStudentShareCard(person,rs));
   let month='';
   for(const r of rs){const k=MONTHS[r.m-1]+' '+faY(r.y);if(k!==month){month=k;box.append(el('h3',null,k))}box.append(sessionCard(r,false))}
 }
@@ -365,11 +366,10 @@ function render(){
   $('board').hidden=tab!==1;
   const box=$('sum'),owed=owedRows(all());box.hidden=tab!==2;box.textContent='';
   [['تعداد دانش‌آموزان',Object.keys(groups(all())).length],['جلسه‌های پرداخت‌نشده',owed.length],['بدهکاری (تومان)',sum(owed)],['جمع کل (تومان)',sum(all())]].forEach(([t,v])=>{const d=el('div',null,t);d.append(el('b',null,ready?fa(v):'…'));box.append(d)});
-  renderProfile();$('filters').hidden=(tab===3||tab===4);$('search').hidden=(tab===4);updateWeeklyBanner();
+  renderProfile();$('filters').hidden=(tab===3);$('search').hidden=false;
   const td=upcoming().filter(r=>when(r)==='امروز');
   $('todayBox').hidden=!td.length;
   $('todayBox').textContent=td.length?'🔔 کلاس امروز: '+td.map(r=>r.first+' '+r.last+' ساعت '+clock(r)).join('، '):'';
-  if(tab===4){renderWeeklyBale(list);return}
   if(tab===3){reminders(list,q);return}
   if(tab===2){renderStudents(list,q);return}
   const shown=rows.filter(r=>(!q||(r.first+r.last).replace(/[\u200c ]/g,'').includes(q))&&(!dueOnly||!r.paid&&held(r)));
@@ -425,7 +425,7 @@ $('close').onclick=()=>$('sheet').hidden=true;
 $('add').onclick=()=>openForm();
 const shift=n=>{let m=view.m+n,y=view.y;if(m<1){m=12;y--}if(m>12){m=1;y++}view={y,m};armed=null;render()};
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
-[1,2,3,4].forEach(i=>$('t'+i).onclick=()=>{tab=i;[1,2,3,4].forEach(j=>$('t'+j).setAttribute('aria-selected',i===j));render()});
+[1,2,3].forEach(i=>$('t'+i).onclick=()=>{tab=i;[1,2,3].forEach(j=>$('t'+j).setAttribute('aria-selected',i===j));render()});
 $('search').oninput=render;
 [['fAll',false],['fDue',true]].forEach(([id,v])=>$(id).onclick=()=>{dueOnly=v;$('fAll').setAttribute('aria-pressed',!v);$('fDue').setAttribute('aria-pressed',v);render()});
 $('todayLine').textContent='امروز '+new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
@@ -527,7 +527,7 @@ $('voiceApply').onclick=()=>{
   if(window.claude?.use){try{claude.use('downloads').then(d=>{downloads=d;$('csv').hidden=$('backup').hidden=!d;render()});db=await claude.use('db');const user=await claude.use('user');uid=user?await user.id():null;if(db&&uid){col=db.collection('data/users/'+uid);const timer=setTimeout(()=>say('هنوز به اطلاعات وصل نشده؛ اینترنت را بررسی کنید.'),10000);col.onSnapshot(s=>{if(ready&&s.metadata.hasPendingWrites)return;const next={};s.docs.forEach(d=>next[d.id]={...(d.data().items||{})});data=next;if(!s.metadata.fromCache){clearTimeout(timer);ready=true;$('add').disabled=false;say('اطلاعات همگام‌سازی شد.')}render()},()=>{clearTimeout(timer);local()});return}}catch(e){console.warn(e)}}
   local();
 })();
-/* ===== Theme toggle ===== */
+/* ===== Theme toggle & header logout ===== */
 const THEME_LS = 'edu_theme_v1';
 function applyTheme(mode) {
   if (mode === 'dark' || mode === 'light') {
@@ -549,287 +549,18 @@ if ($('themeToggle')) {
     applyTheme(next);
   };
 }
-
-/* ===== Weekly Report & Bale Messenger Integration ===== */
-const BALE_LS = 'edu_bale_cfg_v1';
-let weekMode = 'current'; // 'current' (شنبه تا جمعه) | 'last7' (۷ روز گذشته)
-
-function loadBaleCfg() {
-  try {
-    return JSON.parse(localStorage.getItem(BALE_LS) || '{}') || {};
-  } catch (e) {
-    return {};
-  }
-}
-function saveBaleCfg(cfg) {
-  try { localStorage.setItem(BALE_LS, JSON.stringify(cfg)); } catch (e) {}
-}
-function tehranDayInfo(daysAgo = 0) {
-  const dt = new Date(Date.now() - daysAgo * 864e5);
-  const parts = {};
-  new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', {
-    timeZone: 'Asia/Tehran', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric'
-  }).formatToParts(dt).forEach(x => { parts[x.type] = x.value; });
-  const map = { Sat: 0, Sun: 1, Mon: 2, Tue: 3, Wed: 4, Thu: 5, Fri: 6 };
-  return {
-    y: parseInt(parts.year, 10),
-    m: parseInt(parts.month, 10),
-    d: parseInt(parts.day, 10),
-    wd: map[parts.weekday] ?? 0,
-    key: `${parts.year}-${String(parts.month).padStart(2,'0')}-${String(parts.day).padStart(2,'0')}`
-  };
-}
-function rowUtcDay(r) {
-  const g = gdate(r.y, r.m, r.d);
-  return Math.floor(Date.UTC(g.getUTCFullYear(), g.getUTCMonth(), g.getUTCDate()) / 864e5);
-}
-function currentWeekBounds(mode = weekMode) {
-  const info = tehranDayInfo(0);
-  const gNow = gdate(info.y, info.m, info.d);
-  const todayDay = Math.floor(Date.UTC(gNow.getUTCFullYear(), gNow.getUTCMonth(), gNow.getUTCDate()) / 864e5);
-  const startDay = mode === 'last7' ? todayDay - 6 : todayDay - info.wd;
-  const endDay = mode === 'last7' ? todayDay : startDay + 6;
-  const weekId = mode === 'last7' ? `last7-${info.key}` : `wk-${tehranDayInfo(info.wd).key}`;
-  return { startDay, endDay, todayDay, wd: info.wd, weekId };
-}
-function buildWeeklySummary(mode = weekMode) {
-  const { startDay, endDay, todayDay, weekId } = currentWeekBounds(mode);
-  const every = all();
-  const weekRows = every.filter(r => {
-    const d = rowUtcDay(r);
-    return d >= startDay && d <= endDay;
-  }).sort((a, b) => a.t - b.t);
-  const nextWeekRows = every.filter(r => {
-    const d = rowUtcDay(r);
-    return d > todayDay && d <= todayDay + 7;
-  }).sort((a, b) => a.t - b.t);
-  const totalFee = sum(weekRows);
-  const paidFee = sum(weekRows.filter(r => r.paid));
-  const owed = weekRows.filter(r => !r.paid && held(r));
-  const owedFee = sum(owed);
-  const studentSet = new Set(weekRows.map(key));
-
-  const title = mode === 'last7' ? 'گزارش ۷ روز گذشته' : 'گزارش هفتگی دفتر کلاس تقویتی';
-  const lines = [
-    `📘 ${title}`,
-    `🗓 تاریخ گزارش: ${dateText(T)}`,
-    `──────────────`,
-    `👥 دانش‌آموزان فعال: ${fa(studentSet.size)} نفر`,
-    `📚 تعداد جلسات: ${fa(weekRows.length)} جلسه`,
-    `💰 جمع کل هفته: ${fa(totalFee)} تومان`,
-    `✅ دریافت‌شده: ${fa(paidFee)} تومان`,
-    `⏳ مانده تسویه‌نشده: ${fa(owedFee)} تومان`
-  ];
-  if (owed.length) {
-    lines.push('', '⚠️ جلسات تسویه‌نشده:');
-    owed.slice(0, 10).forEach(r => {
-      lines.push(`• ${r.first} ${r.last} (${dateText(r)}): ${fa(r.fee)} تومان`);
-    });
-  }
-  if (nextWeekRows.length) {
-    lines.push('', `🔔 کلاس‌های پیش‌رو (۷ روز آینده): ${fa(nextWeekRows.length)} جلسه`);
-    nextWeekRows.slice(0, 8).forEach(r => {
-      lines.push(`• ${r.first} ${r.last} — ${dateText(r)} ساعت ${clock(r)}`);
-    });
-  }
-  if (!weekRows.length) {
-    lines.push('', 'در این بازه هنوز جلسه‌ای ثبت نشده است.');
-  }
-  return { text: lines.join('\n'), weekRows, totalFee, paidFee, owedFee, studentCount: studentSet.size, weekId };
-}
-function updateWeeklyBanner() {
-  const ban = $('weeklyBanner');
-  if (!ban) return;
-  const cfg = loadBaleCfg();
-  const { wd, weekId } = currentWeekBounds('current');
-  const isWeekend = wd === 5 || wd === 6; // پنج‌شنبه یا جمعه
-  const shouldShow = ready && tab !== 4 && cfg.autoRemind !== false && isWeekend && cfg.lastSentWeek !== weekId;
-  ban.hidden = !shouldShow;
-}
-if ($('weeklyBannerBtn')) {
-  $('weeklyBannerBtn').onclick = () => {
-    tab = 4;
-    [1,2,3,4].forEach(j => $('t'+j).setAttribute('aria-selected', j === 4));
-    render();
-  };
-}
-function renderWeeklyBale(list) {
-  const cfg = loadBaleCfg();
-  const summary = buildWeeklySummary(weekMode);
-
-  // Summary stats card
-  const statsCard = el('div', 'sum');
-  statsCard.style.marginTop = '0';
-  [
-    ['جلسات هفته', summary.weekRows.length],
-    ['دانش‌آموزان فعال', summary.studentCount],
-    ['دریافتی (تومان)', summary.paidFee],
-    ['مانده (تومان)', summary.owedFee]
-  ].forEach(([t, v]) => {
-    const d = el('div', null, t);
-    d.append(el('b', null, fa(v)));
-    statsCard.append(d);
-  });
-  list.append(statsCard);
-
-  // Weekly report preview & mode switch
-  const rBox = el('div', 'bale-box');
-  const rHead = el('div', 'bale-head');
-  rHead.append(el('b', null, '📨 گزارش هفتگی آماده ارسال'));
-  const mWrap = el('div', 'row');
-  const bCur = el('button', 'chip', 'شنبه تا جمعه');
-  bCur.type = 'button';
-  bCur.setAttribute('aria-pressed', weekMode === 'current');
-  bCur.onclick = () => { weekMode = 'current'; render(); };
-  const bLast = el('button', 'chip', '۷ روز اخیر');
-  bLast.type = 'button';
-  bLast.setAttribute('aria-pressed', weekMode === 'last7');
-  bLast.onclick = () => { weekMode = 'last7'; render(); };
-  mWrap.append(bCur, bLast);
-  rHead.append(mWrap);
-
-  const area = el('textarea', 'report-area');
-  area.id = 'weeklyReportText';
-  area.value = summary.text;
-
-  const actRow = el('div', 'row');
-  const sendBtn = el('button', 'bale-btn', '📨 ارسال مستقیم به بله');
-  sendBtn.type = 'button';
-  sendBtn.style.flex = '1';
-  const copyBtn = el('button', 'ghost', '📋 کپی متن');
-  copyBtn.type = 'button';
-  const shareBtn = el('button', 'ghost', '📤 اشتراک‌گذاری');
-  shareBtn.type = 'button';
-  const statusEl = el('div', 'bale-status', cfg.lastSentWeek === summary.weekId ? '✓ گزارش این هفته قبلاً ارسال شده است.' : 'آماده ارسال به پیام‌رسان بله یا کپی برای هر پیام‌رسان دیگر.');
-  if (cfg.lastSentWeek === summary.weekId) statusEl.classList.add('ok');
-
-  copyBtn.onclick = async () => {
-    try { await navigator.clipboard.writeText(area.value); toast('✓ متن گزارش کپی شد'); }
-    catch (e) { area.select(); toast('متن انتخاب شد؛ دستی کپی کنید'); }
-  };
-  shareBtn.onclick = async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: 'گزارش هفتگی کلاس', text: area.value }); } catch (e) {}
-    } else {
-      copyBtn.click();
-    }
-  };
-  sendBtn.onclick = async () => {
-    const curCfg = loadBaleCfg();
-    const token = (curCfg.token || '').trim();
-    const chatId = (curCfg.chatId || '').trim();
-    if (!token || !chatId) {
-      statusEl.className = 'bale-status err';
-      statusEl.textContent = 'ابتدا توکن بازو و Chat ID را در بخش «تنظیمات اتصال به بله» پایین ذخیره کنید.';
-      return;
-    }
-    sendBtn.disabled = true;
-    statusEl.className = 'bale-status';
-    statusEl.textContent = 'در حال ارسال گزارش به بله…';
-    try {
-      const resp = await fetch(`https://tapi.bale.ai/bot${token}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: isNaN(Number(chatId)) ? chatId : Number(chatId), text: area.value })
-      });
-      const json = await resp.json().catch(() => ({}));
-      if (resp.ok && json.ok) {
-        curCfg.lastSentWeek = summary.weekId;
-        saveBaleCfg(curCfg);
-        statusEl.className = 'bale-status ok';
-        statusEl.textContent = '✓ گزارش با موفقیت به بله ارسال شد!';
-        toast('✓ به بله ارسال شد');
-        updateWeeklyBanner();
-      } else {
-        throw new Error(json.description || `HTTP ${resp.status}`);
-      }
-    } catch (err) {
-      statusEl.className = 'bale-status err';
-      statusEl.textContent = 'ارسال مستقیم ناموفق بود (' + (err.message || 'خطای شبکه/CORS') + '). در صورت باز شدن در مرورگر می‌توانید با «کپی متن» دستی در بله بفرستید.';
-    } finally {
-      sendBtn.disabled = false;
-    }
-  };
-
-  actRow.append(sendBtn, copyBtn, shareBtn);
-  rBox.append(rHead, area, actRow, statusEl);
-  list.append(rBox);
-
-  // Bale bot settings card
-  const sBox = el('div', 'bale-box');
-  sBox.style.marginTop = '12px';
-  sBox.append(el('b', null, '⚙️ تنظیمات اتصال به بازوی بله'));
-  const tLab = el('label', null, 'توکن بازوی بله (Bot Token)');
-  const tIn = el('input'); tIn.type = 'password'; tIn.dir = 'ltr'; tIn.placeholder = '123456789:ABCDEF...'; tIn.value = cfg.token || '';
-  tLab.append(tIn);
-  const cLab = el('label', null, 'شناسه چت مقصد (Chat ID)');
-  const cIn = el('input'); cIn.type = 'text'; cIn.dir = 'ltr'; cIn.placeholder = 'مثلاً 183266491'; cIn.value = cfg.chatId || '';
-  cLab.append(cIn);
-
-  const remLab = el('label', 'check', 'یادآوری ارسال در آخر هفته (پنج‌شنبه و جمعه)');
-  const remChk = el('input'); remChk.type = 'checkbox'; remChk.checked = cfg.autoRemind !== false;
-  remLab.append(remChk);
-
-  const cfgBtns = el('div', 'row');
-  const saveBtn = el('button', 'primary', 'ذخیره تنظیمات بله');
-  saveBtn.type = 'button'; saveBtn.style.flex = '1';
-  const detectBtn = el('button', 'ghost', '🔍 دریافت خودکار Chat ID');
-  detectBtn.type = 'button';
-  const cfgMsg = el('div', 'note', 'این تنظیمات فقط روی همین گوشی ذخیره می‌شوند.');
-
-  saveBtn.onclick = () => {
-    const next = { ...loadBaleCfg(), token: tIn.value.trim(), chatId: cIn.value.trim(), autoRemind: remChk.checked };
-    saveBaleCfg(next);
-    cfgMsg.textContent = '✓ تنظیمات بله ذخیره شد.';
-    toast('✓ تنظیمات بله ذخیره شد');
-    updateWeeklyBanner();
-  };
-  detectBtn.onclick = async () => {
-    const tok = tIn.value.trim();
-    if (!tok) { cfgMsg.textContent = 'اول توکن بازوی بله را وارد کنید.'; return; }
-    cfgMsg.textContent = 'در حال بررسی آخرین پیام ارسال‌شده به بازو…';
-    try {
-      const resp = await fetch(`https://tapi.bale.ai/bot${tok}/getUpdates`);
-      const json = await resp.json();
-      const listU = (json && json.result) || [];
-      const last = [...listU].reverse().find(u => u.message && u.message.chat && u.message.chat.id);
-      if (last) {
-        cIn.value = String(last.message.chat.id);
-        cfgMsg.textContent = '✓ شناسه چت پیدا شد: ' + cIn.value + ' — حالا «ذخیره تنظیمات بله» را بزنید.';
-      } else {
-        cfgMsg.textContent = 'پیامی پیدا نشد. اول داخل بله به بازوی خودتان یک پیام (/start) بفرستید و دوباره بزنید.';
-      }
-    } catch (e) {
-      cfgMsg.textContent = 'خطا در اتصال به بله (' + (e.message || 'شبکه') + ').';
-    }
-  };
-
-  cfgBtns.append(saveBtn, detectBtn);
-
-  const guide = el('details');
-  guide.append(el('summary', null, 'راهنمای ۳ مرحله‌ای ساخت بازو در بله'));
-  const ol = el('ol', 'note');
-  [
-    'در پیام‌رسان بله به «بازوساز» (@BotFather) پیام /newbot بدهید و نام بازوی خودتان را بسازید.',
-    'توکن دریافت‌شده را در کادر بالا وارد کنید و داخل چت با بازوی جدیدتان روی Start بزنید.',
-    'دکمه «دریافت خودکار Chat ID» را بزنید و سپس ذخیره کنید. از این پس با یک لمس گزارش هفتگی برایتان ارسال می‌شود.'
-  ].forEach(txt => ol.append(el('li', null, txt)));
-  guide.append(ol);
-  const cronNote = el('div', 'note', 'نکته: ارسال کاملاً خودکار در پس‌زمینه (حتی وقتی اپ بسته است) نیاز به سرور یا زمان‌بندی GitHub Actions دارد؛ داخل خود اپ، پنج‌شنبه و جمعه بنر آماده ارسال نمایش داده می‌شود.');
-  guide.append(cronNote);
-
-  sBox.append(tLab, cLab, remLab, cfgBtns, cfgMsg, guide);
-  list.append(sBox);
+if ($('headerLogout') && $('cloudLogout')) {
+  $('headerLogout').onclick = () => $('cloudLogout').click();
 }
 
-/* ===== Per-student Bale messaging & selectable unpaid summary ===== */
-const BALE_STU_LS = 'edu_bale_students_v1';
-function loadStuBaleMap() {
-  try { return JSON.parse(localStorage.getItem(BALE_STU_LS) || '{}') || {}; }
+/* ===== Per-student Share (Selectable Image PNG + Text) ===== */
+const STU_SHARE_LS = 'edu_stu_share_opts_v1';
+function loadStuShareOpts() {
+  try { return JSON.parse(localStorage.getItem(STU_SHARE_LS) || '{}') || {}; }
   catch (e) { return {}; }
 }
-function saveStuBaleMap(m) {
-  try { localStorage.setItem(BALE_STU_LS, JSON.stringify(m)); } catch (e) {}
+function saveStuShareOpts(m) {
+  try { localStorage.setItem(STU_SHARE_LS, JSON.stringify(m)); } catch (e) {}
 }
 function buildStudentMsg(rs, opts) {
   const fullName = (rs[0].first + ' ' + rs[0].last).trim();
@@ -1077,24 +808,13 @@ function renderInvoiceCanvas(rs, opts) {
 
   return cv;
 }
-function buildStudentBaleCard(stuKey, rs) {
+function buildStudentShareCard(stuKey, rs) {
   const wrap = el('details', 'bale-box stu-bale-wrap');
   const owed = owedRows(rs);
-  wrap.append(el('summary', null, `📨 ارسال پیام و حساب به دانش‌آموز در بله${owed.length ? ' (' + fa(owed.length) + ' جلسه تسویه‌نشده)' : ''}`));
+  wrap.append(el('summary', null, `📤 اشتراک‌گذاری فاکتور و حساب دانش‌آموز${owed.length ? ' (' + fa(owed.length) + ' جلسه تسویه‌نشده)' : ''}`));
 
-  const stuMap = loadStuBaleMap();
-  const saved = stuMap[stuKey] || {};
-
-  const cLab = el('label', null, 'شناسه چت بله دانش‌آموز (Chat ID)');
-  const cRow = el('div', 'row');
-  const cIn = el('input');
-  cIn.type = 'text'; cIn.dir = 'ltr'; cIn.placeholder = 'مثلاً 183266491';
-  cIn.value = saved.chatId || ''; cIn.style.flex = '1';
-  const cSave = el('button', 'ghost', 'ذخیره ID');
-  cSave.type = 'button';
-  cRow.append(cIn, cSave);
-  cLab.append(cRow);
-
+  const optsMap = loadStuShareOpts();
+  const saved = optsMap[stuKey] || {};
   const optsState = {
     unpaidCount: saved.unpaidCount !== false,
     unpaidAmount: saved.unpaidAmount !== false,
@@ -1113,15 +833,20 @@ function buildStudentBaleCard(stuKey, rs) {
     ['nextSession', 'یادآوری کلاس بعدی (در صورت وجود)']
   ];
   const area = el('textarea', 'report-area');
-  area.style.minHeight = '160px';
+  area.style.minHeight = '145px';
 
-  const noteLab = el('label', null, 'متن دلخواه / یادداشت اضافه (اختیاری)');
+  const noteLab = el('label', null, 'یادداشت دلخواه (اختیاری)');
   const noteIn = el('input');
   noteIn.type = 'text';
   noteIn.placeholder = 'مثلاً: لطفاً تا پایان هفته هماهنگ کنید';
   noteIn.value = optsState.note;
   noteLab.append(noteIn);
 
+  const persist = () => {
+    const m = loadStuShareOpts();
+    m[stuKey] = { ...optsState };
+    saveStuShareOpts(m);
+  };
   const refreshMsg = () => { area.value = buildStudentMsg(rs, optsState); };
 
   optDefs.forEach(([k, label]) => {
@@ -1131,9 +856,7 @@ function buildStudentBaleCard(stuKey, rs) {
     ch.checked = optsState[k];
     ch.onchange = () => {
       optsState[k] = ch.checked;
-      const m = loadStuBaleMap();
-      m[stuKey] = { ...(m[stuKey] || {}), ...optsState, chatId: cIn.value.trim() };
-      saveStuBaleMap(m);
+      persist();
       refreshMsg();
     };
     l.append(ch);
@@ -1142,76 +865,8 @@ function buildStudentBaleCard(stuKey, rs) {
 
   noteIn.oninput = () => {
     optsState.note = noteIn.value;
+    persist();
     refreshMsg();
-  };
-
-  cSave.onclick = () => {
-    const m = loadStuBaleMap();
-    m[stuKey] = { ...(m[stuKey] || {}), ...optsState, chatId: cIn.value.trim() };
-    saveStuBaleMap(m);
-    toast('✓ اطلاعات بله دانش‌آموز ذخیره شد');
-  };
-
-  const actRow = el('div', 'row');
-  const sendBtn = el('button', 'bale-btn', '📨 ارسال به بله');
-  sendBtn.type = 'button'; sendBtn.style.flex = '1';
-  const copyBtn = el('button', 'ghost', '📋 کپی');
-  copyBtn.type = 'button';
-  const shareBtn = el('button', 'ghost', '📤 اشتراک‌گذاری');
-  shareBtn.type = 'button';
-  const st = el('div', 'bale-status', 'جزئیات دلخواه را تیک بزنید؛ متن پایین خودکار ساخته می‌شود.');
-
-  copyBtn.onclick = async () => {
-    try { await navigator.clipboard.writeText(area.value); toast('✓ پیام دانش‌آموز کپی شد'); }
-    catch (e) { area.select(); toast('متن انتخاب شد؛ دستی کپی کنید'); }
-  };
-  shareBtn.onclick = async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: 'گزارش کلاس ' + rs[0].first + ' ' + rs[0].last, text: area.value }); } catch (e) {}
-    } else {
-      copyBtn.click();
-    }
-  };
-  sendBtn.onclick = async () => {
-    const botCfg = loadBaleCfg();
-    const token = (botCfg.token || '').trim();
-    const targetId = cIn.value.trim();
-    if (!token) {
-      st.className = 'bale-status err';
-      st.textContent = 'اول توکن بازوی بله را در تب «بله و هفته» ذخیره کنید.';
-      return;
-    }
-    if (!targetId) {
-      st.className = 'bale-status err';
-      st.textContent = 'شناسه چت (Chat ID) این دانش‌آموز را وارد کنید؛ یا از «📋 کپی» برای ارسال دستی استفاده کنید.';
-      return;
-    }
-    const m = loadStuBaleMap();
-    m[stuKey] = { ...(m[stuKey] || {}), ...optsState, chatId: targetId };
-    saveStuBaleMap(m);
-    sendBtn.disabled = true;
-    st.className = 'bale-status';
-    st.textContent = 'در حال ارسال پیام به دانش‌آموز در بله…';
-    try {
-      const resp = await fetch(`https://tapi.bale.ai/bot${token}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: isNaN(Number(targetId)) ? targetId : Number(targetId), text: area.value })
-      });
-      const json = await resp.json().catch(() => ({}));
-      if (resp.ok && json.ok) {
-        st.className = 'bale-status ok';
-        st.textContent = '✓ پیام با موفقیت برای دانش‌آموز در بله ارسال شد!';
-        toast('✓ به دانش‌آموز ارسال شد');
-      } else {
-        throw new Error(json.description || `HTTP ${resp.status}`);
-      }
-    } catch (err) {
-      st.className = 'bale-status err';
-      st.textContent = 'ارسال مستقیم ناموفق بود (' + (err.message || 'خطای شبکه/CORS') + '). می‌توانید با «📋 کپی» دستی در بله بفرستید.';
-    } finally {
-      sendBtn.disabled = false;
-    }
   };
 
   const imgRow = el('div', 'row');
@@ -1227,13 +882,12 @@ function buildStudentBaleCard(stuKey, rs) {
   invImg.alt = 'پیش‌نمایش فاکتور تصویری';
   invBox.append(invImg);
 
-  let lastCanvas = null;
   const makeInvoice = async () => {
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
-    lastCanvas = renderInvoiceCanvas(rs, optsState);
-    invImg.src = lastCanvas.toDataURL('image/png');
+    const cv = renderInvoiceCanvas(rs, optsState);
+    invImg.src = cv.toDataURL('image/png');
     invBox.hidden = false;
-    return lastCanvas;
+    return cv;
   };
   const canvasToBlob = (cv) => new Promise(res => cv.toBlob(res, 'image/png'));
   const downloadBlob = (blob, name) => {
@@ -1244,6 +898,8 @@ function buildStudentBaleCard(stuKey, rs) {
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   };
   const safeFile = () => 'factor-' + clean(rs[0].first + '-' + rs[0].last).replace(/[^\p{L}\p{N}-]/gu, '') + '.png';
+
+  const st = el('div', 'bale-status', 'جزئیات دلخواه را تیک بزنید و تصویر یا متن صورت‌حساب را به اشتراک بگذارید.');
 
   imgBtn.onclick = async () => {
     const cv = await makeInvoice();
@@ -1259,7 +915,7 @@ function buildStudentBaleCard(stuKey, rs) {
           text: 'صورت‌حساب کلاس تقویتی'
         });
         st.className = 'bale-status ok';
-        st.textContent = '✓ تصویر فاکتور آماده اشتراک‌گذاری شد.';
+        st.textContent = '✓ تصویر فاکتور به اشتراک گذاشته شد.';
         return;
       }
     } catch (e) {
@@ -1267,7 +923,7 @@ function buildStudentBaleCard(stuKey, rs) {
     }
     downloadBlob(blob, fileName);
     st.className = 'bale-status ok';
-    st.textContent = 'پیش‌نمایش فاکتور ساخته شد و فایل PNG ذخیره شد (می‌توانید مستقیم در بله یا هر پیام‌رسانی بفرستید).';
+    st.textContent = 'تصویر فاکتور ساخته و ذخیره شد؛ می‌توانید آن را در هر پیام‌رسانی بفرستید.';
     toast('✓ تصویر فاکتور ذخیره شد');
   };
   dlImgBtn.onclick = async () => {
@@ -1278,10 +934,28 @@ function buildStudentBaleCard(stuKey, rs) {
     toast('✓ تصویر فاکتور ذخیره شد');
   };
 
-  actRow.append(sendBtn, copyBtn, shareBtn);
+  const actRow = el('div', 'row');
+  const shareBtn = el('button', 'ghost', '📤 اشتراک‌گذاری متن');
+  shareBtn.type = 'button'; shareBtn.style.flex = '1';
+  const copyBtn = el('button', 'ghost', '📋 کپی متن');
+  copyBtn.type = 'button';
+
+  copyBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText(area.value); toast('✓ متن صورت‌حساب کپی شد'); }
+    catch (e) { area.select(); toast('متن انتخاب شد؛ دستی کپی کنید'); }
+  };
+  shareBtn.onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'صورت‌حساب ' + rs[0].first + ' ' + rs[0].last, text: area.value }); } catch (e) {}
+    } else {
+      copyBtn.click();
+    }
+  };
+
+  actRow.append(shareBtn, copyBtn);
   const body = el('div');
   body.style.cssText = 'display:grid;gap:10px;margin-top:8px';
-  body.append(cLab, el('div', 'note', 'انتخاب جزئیات ارسالی (برای پیام متنی و تصویر فاکتور):'), optGrid, noteLab, imgRow, invBox, area, actRow, st);
+  body.append(el('div', 'note', 'انتخاب جزئیات ارسالی:'), optGrid, noteLab, imgRow, invBox, area, actRow, st);
   wrap.append(body);
   refreshMsg();
   return wrap;
